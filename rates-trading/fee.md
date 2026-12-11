@@ -6,7 +6,6 @@ Traders pay a **trading fee** when they trade and an **open interest (OI) fee** 
 | --- | --- | --- | --- |
 | Trading fee | Each trade (open or close) | Fixed payment exchanged | 5 bps taker, 0 maker |
 | OI fee | Continuously while open | Open notional, annualized | 15 bps / year |
-| Vault early-withdrawal fee | Vault exit before maturity | Net assets withdrawn | 1% |
 | Gas fee | Each action | Flat, from gas balance | ~$0.01 |
 
 ## Example used below
@@ -57,14 +56,6 @@ The OI fee is the main cost. In rate terms it moves your effective rate by about
 | Short (receives fixed) | 5.00% | **≈ 4.85%** |
 
 The trading fee adds only ~0.25 bps per trade (5 bps × 5%).
-
-## Vault early-withdrawal fee
-
-Withdrawing from the vault before maturity costs **1% of net assets withdrawn**. The fee stays in the vault for the remaining depositors; it is not a protocol fee.
-
-**Example:** withdrawing $50,000 early returns **$49,500**.
-
-All vault withdrawals have a **15-minute delay**, before and after maturity. Exposure limits can also restrict withdrawals.
 
 <a id="gas-balances"></a>
 
