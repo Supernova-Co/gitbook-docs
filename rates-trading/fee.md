@@ -32,7 +32,7 @@ The fee is charged on the fixed payment, **not on notional**, so it is small and
 | Short (receives fixed) | Receives $4,109.59 | $2.05, deducted | Receives **$4,107.54** |
 
 * **Taker** (market orders and vAMM trades): pays the taker fee.
-* **Maker** (limit orders resting on the book): pays the maker fee, currently 0. A bid locks the order size plus the maker fee; the rate is fixed when the order is placed.
+* **Maker** (limit orders resting on the book): pays the maker fee, currently 0.
 
 ## Open interest fee
 
