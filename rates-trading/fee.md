@@ -1,6 +1,6 @@
 # Fees
 
-Traders pay a **trading fee** when they trade and an **open interest (OI) fee** while they hold a position. All fees are paid in the market's collateral token (USDC or USDT). Rates are set per market; current values are shown in the app.
+Traders pay a **trading fee** when they trade and an **open interest (OI) fee** while they hold a position. All fees are paid in the market's collateral token. Rates are set per market; current values are shown in the app.
 
 | Fee | When | Charged on | Launch rate |
 | --- | --- | --- | --- |
