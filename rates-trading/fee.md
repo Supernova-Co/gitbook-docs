@@ -25,12 +25,12 @@ Trading fee = Fixed payment × Fee rate
 
 The fee is charged on the fixed payment, **not on notional**, so it is small and the same for longs and shorts.
 
-**Example (5 bps taker):** $4,109.59 × 0.05% = **$2.05**
+**Example (5 bps taker):** $4,109.59 × 0.05% = **$2.05**, paid by both sides.
 
-| Side | Pays / receives |
-| --- | --- |
-| Long (buy) | Pays $4,109.59 + $2.05 = **$4,111.64** |
-| Short (sell) | Receives $4,109.59 − $2.05 = **$4,107.54** |
+| Side | Fixed payment | Fee paid | Net |
+| --- | --- | --- | --- |
+| Long (pays fixed) | Pays $4,109.59 | $2.05, added | Pays **$4,111.64** |
+| Short (receives fixed) | Receives $4,109.59 | $2.05, deducted | Receives **$4,107.54** |
 
 * **Taker** (market orders and vAMM trades): pays the taker fee.
 * **Maker** (limit orders resting on the book): pays the maker fee, currently 0. A bid locks the order size plus the maker fee; the rate is fixed when the order is placed.
