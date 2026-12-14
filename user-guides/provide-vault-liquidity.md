@@ -6,6 +6,7 @@ Rates Exchange vaults provide liquidity for rates trading through the vAMM. Depo
 - **PnL:** Trading fees, funding income or losses on its net exposure, and liquidation shortfalls drive the vault’s PnL. Changes in the implied rate do not change the vault’s value.
 - **Share value:** Your shares represent a portion of the vault’s capital and accumulated PnL. Profits increase their value; losses reduce it.
 - **Withdrawal delay:** After requesting a withdrawal, wait **15 minutes** before redeeming your shares. This delay applies both before and after maturity.
+- **Early-exit fee:** Withdrawing before maturity can incur a fee in vault shares. Those shares go to the protocol fee recipient, not to remaining LPs. For example, at a 1% fee, redeeming 1,000 shares allocates 10 to the fee recipient and pays you the redemption value of 990 shares. Check the applicable fee before requesting a withdrawal.
 - **Withdrawal limits:** Exposure limits can restrict withdrawals to keep enough capital backing open positions.
 
 ## Further reading
