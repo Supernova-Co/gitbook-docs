@@ -38,6 +38,7 @@
 * [Security & Risk](security/security-and-risk.md)
   * [Risks & Trust Assumptions](security/risks-and-trust-assumptions.md)
   * [Audits](security/audits.md)
+  * [Bug Bounty](security/bug-bounty.md)
 
 * [Resources](resources/resources.md)
   * [Glossary](glossary.md)
