@@ -34,10 +34,14 @@ Implied APR = Spot price / Time to maturity in years
 
 **Spot price** is the fixed payment per [Debt Unit](../bootstrap-liquidity.md#debt-unit) for the remaining term: the interest one DU earns in the lending market between now and maturity, compounding included. **Implied APR** expresses that payment as a simple yearly rate on the DU's value at market open, using a **365-day year**. Partial days count proportionally.
 
-Two consequences of that definition:
+<details>
+
+<summary>Two small microstructure consequences</summary>
 
 - The floating interest a position receives compounds, while the quoted rate does not compound out to a full year. Against the APR a lending app shows, the difference on a one-month market at current rates is under 0.01 percentage points.
 - Because the rate is measured on the DU's value at market open and that value grows as interest accrues, later in a market the quoted rate reads slightly above the real cost. On a one-month market at current rates the gap is under 0.02 percentage points.
+
+</details>
 
 **Example:** With 90 days remaining and a spot price of 0.0125:
 
@@ -67,7 +71,7 @@ For risk calculations, the mark APR is converted into a remaining-term price the
 
 Time weighting smooths short-lived changes in the live implied rate. Trades still execute at current venue prices.
 
-**Initialization:** The TWAP starts at the vault’s initialization rate, set slightly above fair value.
+**Initialization:** The TWAP starts at the vault’s initialization rate.
 
 ## Price deviation cap
 
@@ -79,10 +83,6 @@ After each routed trade, the protocol checks the difference between spot implied
 - **Reducing deviation:** The trade passes this check even if the remaining deviation is still above the cap. Other execution and collateral checks still apply.
 
 **Example:** With a mark APR of 5%, the band is 3%–7%. A trade moving spot APR from 6% to 7.1% reverts. A trade reducing spot APR from 7.5% to 7.2% passes the deviation check.
-
-## Collateral and liquidation
-
-Each rate above is converted into a price for the remaining term before it is used in a health check. See [Collateral Accounting](../position-health.md#initial-and-maintenance-collateral) for the margin requirements and health calculations.
 
 ## Further reading
 

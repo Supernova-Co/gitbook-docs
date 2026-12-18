@@ -15,9 +15,7 @@ Index values are recorded in **12-second epochs**, the same clock used for settl
 - **One value per epoch.** The first value recorded for an epoch is final and cannot be overwritten.
 - **The traded price is not an oracle input.** The oracle drives floating payments only. Implied rates come from trading on the order book and vAMM, so an oracle fault cannot move the market price directly.
 
-## When updates stop
-
-Settling a position needs the oracle value for the current epoch. If updates stop, actions that settle accrued payments, including trades, collateral withdrawals, and liquidations, cannot execute until updates resume. No payments are lost: once updates resume, accrual covers the whole gap.
+- **When updates stop, settlement waits.** Actions that settle accrued payments (trades, collateral withdrawals, liquidations) pause until updates resume. No payments are lost: accrual then covers the whole gap.
 
 ## Related mechanics
 

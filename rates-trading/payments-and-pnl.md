@@ -31,12 +31,6 @@ Settlement and position PnL describe **where PnL comes from**. Realized and unre
 
 Closing exposure realizes its position PnL. A partial close realizes only the portion closed. Realized position PnL uses actual entry and exit execution cash flows. The exit price can differ from the valuation used to display unrealized PnL.
 
-Realized PnL does not necessarily mean withdrawable funds. Collateral requirements and open orders can still restrict withdrawals.
-
-## Liquidation valuation
-
-Short liquidation checks use the market's risk mark, not the execution price. See [Implied Rate & Mark Rate](../market-mechanics/vamm/README.md#which-rate-is-used) for which rate applies.
-
 <a id="close-position"></a>
 
 ## Closing and expiry
