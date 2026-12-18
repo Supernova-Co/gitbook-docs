@@ -29,7 +29,7 @@ Before maturity, a vault withdrawal is blocked if the vault would breach an expo
 
 ## Vault losses
 
-If closing an underwater short cannot recover the amount owed, `accrueBadDebt` records the uncovered loss against the vault. The vault's depositors bear the reduction through the value backing their shares. Recorded vault assets are floored at zero. For the order in which losses are covered, see [Liquidation & Loss Allocation](../liquidation.md#how-losses-from-underwater-shorts-are-recovered).
+If closing an underwater short cannot recover the amount owed, `accrueBadDebt` records the uncovered loss against the vault. The vault's depositors bear the reduction through the value backing their shares. Recorded vault assets are floored at zero. See [Liquidation & Loss Allocation](../liquidation.md).
 
 <a id="matched-recovery"></a>
 <a id="2-insufficient-funding-reduces-long-receipts"></a>
