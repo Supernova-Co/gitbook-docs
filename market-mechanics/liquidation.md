@@ -18,11 +18,9 @@ All three execute without the holder's approval. Rates Exchange runs liquidation
 
 A short becomes eligible when **LTV exceeds the market’s maintenance threshold**. See [Collateral Accounting](position-health.md#initial-and-maintenance-collateral) for the debt, collateral, and LTV calculations, and [Implied Rate & Mark Rate](vamm/README.md#mark-rate) for the price inputs.
 
-**Liquidatable does not necessarily mean insolvent.** A short can breach its maintenance threshold while still having enough collateral to cover its marked debt. The purpose of intervention is to address that risk before the backing is exhausted.
+**Liquidatable does not mean insolvent.** A short can breach its maintenance threshold while still having enough collateral to cover its marked debt. The purpose of intervention is to address that risk before the backing is exhausted.
 
 Longs cannot be liquidated: their fixed payments for the full term are known and locked at entry, so they owe nothing further. Auto-deleveraging and matched recovery can still reduce their exposure, as described below.
-
-Liquidation is available only before market maturity. After maturity, the market follows its expiry and settlement rules.
 
 <a id="standard-flow"></a>
 
@@ -46,9 +44,22 @@ Execution fees and price impact apply. Venue capacity can require a large positi
 
 ### Liquidation penalty
 
-The liquidation penalty is **1% of the total position sold**. The liquidator receives 10% of the penalty. Of the rest, 90% goes to the vault and 10% to the protocol.
+The liquidation penalty is **1% of the position value closed**: the USDC spent buying the short back, not its notional. The liquidator receives 10% of the penalty. Of the rest, 90% goes to the vault and 10% to the protocol.
 
-**Example:** If a liquidation sells $10,000 of a position, the penalty is $100: $10 goes to the liquidator, $81 to the vault, and $9 to the protocol.
+**Example:** a liquidation closes a short with **$1,000,000 notional**, 30 days before expiry, at a 5% rate. Its **position value** is $1,000,000 × 5% × 30 / 365 = $4,110, and it has $6,227 of collateral (66% LTV).
+
+Closing the short means buying it back in the market, and a large buyback moves the rate. Suppose it pushes the rate from **5% to 5.5%**, so it fills at an average of about 5.25%. The buyback then costs $1,000,000 × 5.25% × 30 / 365 = $4,315 instead of $4,110.
+
+|                                            | No price impact (5%) | With price impact (5% to 5.5%) |
+| ------------------------------------------ | -------------------- | ------------------------------ |
+| Cost of buying back the short              | $4,110               | $4,315                         |
+| **Penalty (1% of that cost)**              | **$41.10**           | **$43.15**                     |
+| Penalty to the liquidator (10%)            | $4.11                | $4.32                          |
+| Penalty to the vault (90% of the rest)     | $33.29               | $34.95                         |
+| Penalty to the protocol (10% of the rest)  | $3.70                | $3.88                          |
+| Collateral left for the holder             | $2,076               | $1,869                         |
+
+The final penalty and what the holder has left depend on the price the buyback gets. In a partial liquidation, so does the final LTV: closing half of this short would leave it at 51% instead of 49%. Trading fees are not included.
 
 The penalty is paid from the position's remaining collateral and is limited to what remains. Any collateral left after the close and penalty stays in the position's isolated account.
 
@@ -58,11 +69,19 @@ The penalty is paid from the position's remaining collateral and is limited to w
 
 Foreclosure transfers part of the short to the caller instead of trading it away. It is **whitelisted initially**.
 
-The caller takes on a share of the short's notional and its debt. In return, it receives collateral worth that debt at the mark, plus a **premium of 25% of that share's equity**. The rest of that share's equity stays with the position holder. A foreclosure takes 10–25% of the position, or all of it; a position with no equity left can only be taken over in full. The caller's resulting combined position must pass the stricter opening health check.
+The caller takes on a share of the short's notional and its debt. In return, it receives collateral worth that debt at the mark, plus a **bonus of 25% of that share's equity**. The rest of that share's equity stays with the position holder. A foreclosure takes 10–25% of the position, or all of it; a position with no equity left can only be taken over in full. The caller's resulting combined position must pass the stricter opening health check.
 
-**Example:** A short with $100,000 notional has $1,500 of collateral and $1,000 of debt at the mark, so its equity is $500. The insurance fund forecloses 20%: it takes on $20,000 notional and $200 of debt. That share's equity is $100, so the fund receives $200 + 25% × $100 = **$225** of collateral. The other $75 of that equity stays with the holder, whose position is now $80,000 notional with $1,275 of collateral and $800 of debt.
+**Example:** the same short, with **$1,000,000 notional** and a **position value** of $4,110, has just reached the 66% liquidation threshold. Its collateral is therefore $4,110 / 66% = $6,227. The insurance fund forecloses 20% of it.
 
-The caller assumes the acquired short's floating obligations. The takeover involves no mandatory vAMM or order-book trade.
+That 20% comes with 20% of the debt, **$822**, and 20% of the collateral, **$1,245**. The fund receives:
+
+|                                         | Amount   |
+| --------------------------------------- | -------- |
+| Collateral to cover the debt taken over | $822     |
+| Bonus: 25% × ($1,245 − $822)            | $106     |
+| **Total to the insurance fund**         | **$928** |
+
+The holder keeps the remaining 80% of the position and the rest of the collateral, $5,299, and the LTV falls from 66% to 62%.
 
 The insurance fund uses part of its funds to take over distressed positions through foreclosure before they reach ADL.
 
@@ -70,14 +89,14 @@ The insurance fund uses part of its funds to take over distressed positions thro
 
 ## Auto-deleveraging (ADL)
 
-Liquidating through the market can always be used, but repeatedly draining the vault to absorb liquidations weakens the market. Once the vault has already absorbed significant losses in a market and the insurance fund is depleted, a whitelisted liquidator can use ADL instead for a short whose LTV is close to 100%.
+In extreme market conditions, liquidating through the market may no longer be feasible. The system does not become insolvent: the affected positions are auto-deleveraged (ADL) instead.
 
 ADL closes the whole short against every long, pro rata. Each long's position is reduced by its share of the short's notional, and each long receives the same share of the short's collateral, up to the value of its debt at the mark (the TWAP mark rate, or the 3-day moving average in matched recovery). Any collateral above that is returned to the short's owner. No liquidation penalty applies.
 
 - **At 100% LTV**, the short's collateral exactly matches its debt at the mark, so longs are closed at the mark.
 - **Above 100% LTV**, there is less collateral than the debt is worth, so longs are closed at a worse price than the mark.
 
-The decision that the vault has absorbed enough losses and the insurance fund is depleted is made by the liquidation bots, not on-chain. In [matched recovery](vault/vault-guardrails.md#matched-recovery), ADL is the only route for liquidating a short.
+In [matched recovery](vault/vault-guardrails.md#matched-recovery), ADL is the only route for liquidating a short.
 
 The mechanism reference identifies this internal call path:
 
@@ -87,25 +106,6 @@ Manager.liquidate()                 # requires LIQUIDATOR_ROLE
      -> vault.distributeBaseToLongs()
      -> vault.writeOffTrim()
 ```
-
-## How losses from underwater shorts are recovered
-
-A short is underwater when its collateral no longer covers its debt at the mark. The shortfall is covered in this order:
-
-1. **The position's own collateral.** Foreclosure, liquidation, or ADL uses whatever collateral remains.
-2. **The vault.** If a close through the market cannot recover the amount owed, `accrueBadDebt` records the uncovered loss against the vault.
-3. **The insurance fund.** It takes over distressed positions through foreclosure before they reach ADL.
-4. **Longs, through ADL.** Once the vault has absorbed significant losses and the insurance fund is depleted, ADL closes the short against the longs.
-
-<a id="insurance-fund"></a>
-
-### The insurance fund
-
-A share of protocol fees is set aside as a protocol-level insurance fund. It takes over distressed positions through foreclosure before they reach ADL, and protects users in case of a hack. Because it pools fees across all markets and over time, it can cover losses larger than a single market's fees.
-
-## What you can do
-
-Keep a short healthy by adding collateral or reducing exposure. See [Managing Collateral](../rates-trading/interactive-blocks.md) for health and collateral actions.
 
 ## Further reading
 
