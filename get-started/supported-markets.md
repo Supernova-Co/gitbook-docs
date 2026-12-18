@@ -1,6 +1,6 @@
 # Supported Markets
 
-Trade on [Rates Exchange](https://beta.rates.exchange).
+Trade on [Rates Exchange](https://app.rates.exchange).
 
 A market is defined by its underlying rate and expiry. Check both when choosing a market.
 
@@ -9,12 +9,11 @@ A market is defined by its underlying rate and expiry. Check both when choosing 
 | Protocol | Underlying rate | Network | Expiration schedule |
 | --- | --- | --- | --- |
 | Aave | USDC borrow rate | Ethereum mainnet | Monthly |
-| Aave | USDT borrow rate | Ethereum mainnet | Monthly |
 
 ## Market schedule
 
-- **Expires:** Last Friday of the month at 15:00 UTC.
-- **Opens:** Approximately two weeks before the expiration month begins.
+- **Expires:** Last Friday of the month at 08:00 UTC. If that Friday is a holiday, the market expires the day before.
+- **Opens:** Around one week before the previous market expires.
 
 ## Before trading
 

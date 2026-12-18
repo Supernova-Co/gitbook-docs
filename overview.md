@@ -21,7 +21,7 @@ layout:
 
 # Overview
 
-Rates Exchange is an exchange for trading and hedging rates. [Rates Exchange](https://beta.rates.exchange) offers monthly-expiring markets for Aave USDC and USDT borrow rates on Ethereum mainnet.
+Rates Exchange is an exchange for trading and hedging rates. [Rates Exchange](https://app.rates.exchange) offers monthly-expiring markets for Aave USDC and USDT borrow rates on Ethereum mainnet.
 
 ## Choose your starting point
 

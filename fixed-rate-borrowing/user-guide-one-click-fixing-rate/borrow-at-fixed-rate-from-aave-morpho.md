@@ -49,6 +49,10 @@ The amount the hedge covers grows with accrued borrow interest, so it tracks a l
 
 ## Manage your position
 
+{% hint style="warning" %}
+**Your Aave loan and your Rates Exchange hedge are independent positions.** Repaying, increasing, or refinancing the loan does not close or resize the hedge, and closing the hedge does not repay the loan. Review the hedge's size whenever your borrowing changes.
+{% endhint %}
+
 - **Liquidation:** Your Rates Exchange long **cannot be liquidated**: its fixed payments for the full term are known and locked at entry, so it owes nothing further. Your Aave loan can still be liquidated, so continue monitoring its collateral and health.
 - **Repayment:** Repay the loan through Aave.
 
@@ -61,11 +65,9 @@ The amount the hedge covers grows with accrued borrow interest, so it tracks a l
 
 - **Expiry:** Floating payments stop at the end of the term. The hedge's remaining balance is not returned automatically; [withdraw it](../../rates-trading/payments-and-pnl.md#at-expiry) yourself. Any unpaid Aave loan continues at its floating rate. **Auto-roll is upcoming and is not currently available.**
 
-Your effective borrowing cost depends on the hedge’s size and term, fees, and floating payments received. In extreme market conditions, [Auto-deleveraging](../../market-mechanics/liquidation.md#adl) or [matched recovery](../../market-mechanics/vault/vault-guardrails.md#matched-recovery) can reduce your long, leaving some borrowing costs unhedged. See [Risks & Trust Assumptions](../../security/risks-and-trust-assumptions.md).
+Your effective borrowing cost depends on the hedge’s size and term, fees, and floating payments received.
 
-{% hint style="warning" %}
-**Your Aave loan and your Rates Exchange hedge are independent positions.** Repaying, increasing, or refinancing the loan does not close or resize the hedge, and closing the hedge does not repay the loan. Review the hedge's size whenever your borrowing changes.
-{% endhint %}
+In extreme market conditions, [Auto-deleveraging](../../market-mechanics/liquidation.md#adl) or [matched recovery](../../market-mechanics/vault/vault-guardrails.md#matched-recovery) can reduce your long, leaving some borrowing costs unhedged. See [Risks & Trust Assumptions](../../security/risks-and-trust-assumptions.md).
 
 ## Further reading
 
