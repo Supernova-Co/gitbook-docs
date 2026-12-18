@@ -12,6 +12,5 @@ Configuration is set per market. Use these references for each parameter group.
 | Vault exposure and withdrawal capacity | [Vault Guardrails](vault/vault-guardrails.md) |
 | Open interest caps | [Open Interest Caps](open-interest-caps.md) |
 | Oracle growth cap | [Oracle](oracle.md) |
-| Vault withdrawal delay | [Provide Vault Liquidity](../user-guides/provide-vault-liquidity.md) |
 
 <a id="key-parameters"></a>

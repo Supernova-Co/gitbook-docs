@@ -6,6 +6,10 @@ description: >-
 
 # Audits
 
-We conducted a first audit with Zenith. Report below. &#x20;
+[Zenith](https://zenith.security) has audited our smart contracts three times. Each report covers the version of the contracts listed in its scope section.
 
-{% file src="../.gitbook/assets/Supernova Audit Report - Zenith Audit Report.pdf" %}
+| Audit | Audit dates | Report |
+| --- | --- | --- |
+| November 2026 | 17 to 26 November 2026 | [Read the report](https://github.com/Supernova-Co/rates-exchange-core/blob/main/audits/2026-12-zenith-supernova.pdf) |
+| September 2026 | 2 to 29 September 2026 | [Read the report](https://github.com/Supernova-Co/rates-exchange-core/blob/main/audits/2026-10-zenith-rates-exchange-v2.pdf) |
+| January 2026 | 16 to 30 January 2026 | [Read the report](https://github.com/Supernova-Co/rates-exchange-core/blob/main/audits/2026-02-zenith-supernova.pdf) |
