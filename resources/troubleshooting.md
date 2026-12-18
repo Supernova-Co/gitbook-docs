@@ -18,7 +18,7 @@ See [Orders & Execution](../market-mechanics/order-book.md).
 
 Review open positions and orders that may commit funds. Check whether the balance belongs to your trading account, a rates position, a vault, or an underlying lending deposit. These are different withdrawal contexts.
 
-See [Managing Collateral](../rates-trading/interactive-blocks.md) and [Vault Mechanics](../market-mechanics/vault/README.md).
+See [Managing Collateral](../rates-trading/interactive-blocks.md).
 
 ## Position health changed without a large rate move
 

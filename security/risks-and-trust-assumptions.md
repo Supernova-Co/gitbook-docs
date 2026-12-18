@@ -9,19 +9,16 @@ Rates Exchange positions depend on market execution, collateral, settlement, and
 | Borrowing with a rates hedge | The underlying loan can still be liquidated. A hedge can differ from the loan in benchmark, size, term, or payment outcome. |
 | Lending with Yield Boost | The underlying deposit and the short position have separate risks. The short requires collateral and can be liquidated. |
 | Trading rates | Changes in implied rates, floating accrual, fees, and exit prices affect the result. |
-| Providing vault liquidity | Vault shares can lose value through market exposure and losses the vault absorbs. Redemption can be constrained. |
 
 ## Liquidation and payment shortfalls
 
 Short positions can become liquidatable when collateral no longer meets the required health conditions. A long cannot be liquidated, but that does not eliminate the possibility of losses or of auto-deleveraging or matched recovery reducing its exposure and interrupting the intended hedge.
 
-Losses may affect vault participants and the payments available to other market participants. Read [Liquidation & Loss Allocation](../market-mechanics/liquidation.md) alongside the guide for your product.
+The vault is funded only by the Rates Exchange team and is not open to user deposits. Losses beyond what the vault and insurance fund can cover may reduce the payments available to market participants. Read [Liquidation & Loss Allocation](../market-mechanics/liquidation.md) alongside the guide for your product.
 
 ## Execution and withdrawal risk
 
 An order may not fill at the desired rate or size. Closing a position depends on execution conditions. Funds backing positions or orders should not be treated as freely withdrawable.
-
-Vault guardrails are constraints on activity, not a guarantee of a minimum share price or continuous access to liquidity.
 
 ## Underlying rates and protocol dependencies
 

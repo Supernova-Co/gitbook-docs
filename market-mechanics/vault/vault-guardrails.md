@@ -1,6 +1,6 @@
 # Vault Guardrails
 
-Vault guardrails limit exposure relative to the capital backing the market.
+The vault is funded by the Rates Exchange team and is not open to user deposits. Vault guardrails limit exposure relative to the capital backing the market.
 
 <a id="exposure-cap"></a>
 
@@ -25,11 +25,11 @@ Blocking new exposure leaves existing positions in place. Liquidation and recove
 
 ## Withdrawal capacity
 
-Before maturity, an LP withdrawal is blocked if the vault would breach an exposure limit after it. This capacity check is separate from the [withdrawal delay and fee](../../user-guides/provide-vault-liquidity.md).
+Before maturity, a vault withdrawal is blocked if the vault would breach an exposure limit after it.
 
 ## Vault losses
 
-If closing an underwater short cannot recover the amount owed, `accrueBadDebt` records the uncovered loss against the vault. LPs bear the reduction through the value backing their shares; see [Vault Mechanics](README.md#shares-and-value). Recorded vault assets are floored at zero. For the order in which losses are covered, see [Liquidation & Loss Allocation](../liquidation.md#how-losses-from-underwater-shorts-are-recovered).
+If closing an underwater short cannot recover the amount owed, `accrueBadDebt` records the uncovered loss against the vault. The vault's depositors bear the reduction through the value backing their shares. Recorded vault assets are floored at zero. For the order in which losses are covered, see [Liquidation & Loss Allocation](../liquidation.md#how-losses-from-underwater-shorts-are-recovered).
 
 <a id="matched-recovery"></a>
 <a id="2-insufficient-funding-reduces-long-receipts"></a>

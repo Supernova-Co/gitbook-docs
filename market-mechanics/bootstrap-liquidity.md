@@ -10,7 +10,7 @@ Rates Exchange separates the account holding funds, the execution venues, the ma
 | Router | Coordinates execution across available venues |
 | Order book | Matches orders with resting liquidity |
 | vAMM | Quotes through a virtual pricing curve |
-| Vault | Acts as counterparty to vAMM flow and participates in market loss absorption |
+| Vault | Funded by the Rates Exchange team and not open to user deposits. Acts as counterparty to vAMM flow and participates in market loss absorption |
 | Rate data and settlement | Supplies the underlying-rate information used to account for floating payments |
 
 <a id="debt-unit"></a>
@@ -51,7 +51,6 @@ See [Implied Rate & Mark Rate](vamm/README.md) for APR conversion and risk valua
 - [Implied Rate & Mark Rate](vamm/README.md)
 - [Collateral Accounting](position-health.md)
 - [Settlement](vamm/settlement-accrual.md)
-- [Vault Mechanics](vault/README.md)
 
 <a id="market-liquidity"></a>
 <a id="vault--vamm-counterparty"></a>

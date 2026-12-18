@@ -30,7 +30,6 @@ Rates Exchange is an exchange for trading and hedging rates. [Rates Exchange](ht
 | Make borrowing costs more predictable | [Borrow at a Fixed Rate](fixed-rate-borrowing/user-guide-one-click-fixing-rate/borrow-at-fixed-rate-from-aave-morpho.md) |
 | Hedge floating lending income | [Lend with Yield Boost](fixed-rate-borrowing/fixed-rate-yield-boost/README.md) |
 | Express a view on rates | [Trade Rates](user-guides/trade-rates.md) |
-| Understand vault participation | [Provide Vault Liquidity](user-guides/provide-vault-liquidity.md) |
 
 For borrowers and lenders, the hedge remains separate from the underlying loan or deposit. Differences in size, benchmark, term, and costs can affect the result.
 
