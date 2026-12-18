@@ -41,7 +41,7 @@ $$
 \text{LTV}_{\text{IM}} = \frac{|N| \times P_{\text{IM}}}{C_{\text{free}}} \le \text{LTV}_{\text{open}}
 $$
 
-- $$P_{\text{mark}}$$: the [mark price](vamm/README.md#collateral-and-liquidation): the TWAP of spot, or the moving average of the underlying floating rate in [matched recovery](vault/vault-guardrails.md#matched-recovery).
+- $$P_{\text{mark}}$$: the [mark price](vamm/README.md#mark-rate): the TWAP of spot, or the moving average of the underlying floating rate in [matched recovery](vault/vault-guardrails.md#matched-recovery).
 - $$P_{\text{spot}}$$: the current vAMM spot price.
 - $$P_{\text{floor}}$$: the minimum collateral price; see [Floor margin](#floor-margin).
 - $$C_{\text{free}}$$: position balance less funds reserved for orders.

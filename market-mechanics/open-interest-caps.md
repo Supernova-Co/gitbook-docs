@@ -10,17 +10,24 @@ Each market limits how much open interest each side can hold. The cap keeps a ma
 
 ## How the cap changes over time
 
-The cap applies separately to the long side and the short side. It grows as maturity approaches, in line with the vAMM's depth: as contracts get cheaper, the market can absorb more of them in a forced close.
+Each market uses one of two setups:
+
+- **Fixed cap:** the cap stays the same for the whole term. This is the simplest option.
+- **Growing cap:** the cap increases as maturity approaches, in line with the vAMM's depth. As contracts get cheaper, the market can absorb more of them in a forced close.
+
+A growing cap follows this formula:
 
 ```text
 Cap = Starting cap × min(Maximum multiple, √(Market term / Time remaining))
 ```
 
-The cap stops growing once it reaches its maximum multiple of the starting cap and stays flat until maturity. The starting cap and maximum multiple vary from market to market, and Rates Exchange can also set the cap manually.
+For example, with a quarter of the term left, the cap is √4 = 2 times the starting cap. It stops growing once it reaches its maximum multiple and stays flat until maturity. The starting cap and maximum multiple vary from market to market.
 
-## When a side reaches its cap
+In both setups, the cap applies separately to longs and shorts, and Rates Exchange can change it manually.
 
-- **Trades that increase a side's open interest above its cap revert.** This includes order-book matches that open new positions on both sides.
+## When the cap is reached
+
+- **Trades that would push open interest above the cap revert.** This includes order-book matches that open new positions.
 - **Trades that keep open interest equal or lower always pass**, even when the market is above its cap. Closing a position is never blocked by the cap.
 - **Liquidations, foreclosures, and auto-deleveraging are never blocked** by the cap.
 - **In [matched recovery](vault/vault-guardrails.md#matched-recovery), open interest can only shrink.**
