@@ -16,7 +16,7 @@ A rise in the implied rate generally improves a long's exit value and worsens a 
 {% step %}
 ### Access and fund your account
 
-Open [Rates Exchange](https://beta.rates.exchange). Follow [Fund & Withdraw](../get-started/fund-and-withdraw.md) and confirm your funds are available.
+Open [Rates Exchange](https://app.rates.exchange). Follow [Fund & Withdraw](../get-started/fund-and-withdraw.md) and confirm your funds are available.
 {% endstep %}
 {% step %}
 ### Review the market

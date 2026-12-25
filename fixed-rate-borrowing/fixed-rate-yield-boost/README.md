@@ -3,7 +3,7 @@
 <a id="yield-boost"></a>
 <a id="what-is-yield-boost"></a>
 
-Yield Boost combines lending on Aave with a short rates position on Rates Exchange. It aims to improve your yield by supporting fixed-rate borrowing while your capital stays in Aave earning variable yield.
+Yield Boost pairs your Aave deposit with a short rates position on Rates Exchange. Your capital stays on Aave, and the short swaps its variable yield for a fixed rate.
 
 <a id="why-lenders-like-it"></a>
 
@@ -17,34 +17,42 @@ Place a short-rate limit order at your target fixed rate through the **Yield Boo
 
 <a id="how-the-economics-work"></a>
 
-The filled short receives its fixed payment for the term at entry, credited to the short's collateral, and pays the floating borrow rate over its term. Your Aave deposit earns the lending rate, so the selected fixed rate is not the exact combined yield. Sizing, rate differences, and fees affect your return.
+The filled short receives its fixed payment at entry and pays the floating borrow rate over its term. Your Aave deposit earns the lending rate, so the selected fixed rate is not your exact combined yield.
 
 ## Example
 
-You deposit **100,000 USDC** on Aave. Pool utilization is **80%** and the reserve factor is **10%**, so your deposit earns 72% of the borrow rate (80% × 90%). Yield Boost sizes the short to match that exposure:
+You deposit **100,000 USDC** on Aave. The borrow rate is **4.5%**, pool utilization is **90%**, and the reserve factor is **10%**. Lenders earn the borrow rate only on the borrowed share of the pool, after the reserve factor, so your **lending rate** is:
 
 ```text
-Short notional = 100,000 × 80% × (1 − 10%) = 72,000
+Lending rate = 4.5% × 90% × (1 − 10%) = 3.645%
 ```
 
-Your limit order fills at a **6.5% fixed rate** with **30 days** until expiry. The fixed payment for the term is credited to the short's collateral at entry:
+Yield Boost sizes the short to the part of your deposit that earns the borrow rate:
 
 ```text
-Fixed payment = 72,000 × 6.5% × 30 / 365 = $384.66
+Short notional = 100,000 × 90% × (1 − 10%) = 81,000
 ```
 
-Over the 30 days, the floating payments the short makes offset the Aave interest your deposit earns:
+Your limit order fills at a **5.5% fixed rate** with **30 days** until expiry. The fixed payment for the term is credited to the short's collateral at entry:
 
-| | Borrow rate averages 4% | Borrow rate averages 8% |
+```text
+Fixed payment = 81,000 × 5.5% × 30 / 365 = $366.16
+```
+
+Over the 30 days, with the borrow rate at 4.5%, the floating payments the short makes offset the Aave interest your deposit earns:
+
+| | Without the boost | With the boost |
 | --- | --- | --- |
-| Aave lending interest | +$236.71 | +$473.42 |
-| Floating payments made by the short | −$236.71 | −$473.42 |
-| Fixed payment received at entry | +$384.66 | +$384.66 |
-| **Net over 30 days** | **+$384.66** | **+$384.66** |
+| Aave lending interest (3.645%) | +$299.59 | +$299.59 |
+| Floating payments made by the short (4.5% on 81,000) | — | −$299.59 |
+| Fixed payment received at entry | — | +$366.16 |
+| **Net over 30 days** | **$299.59 (3.645%)** | **$366.16 (4.455%)** |
 
-In both cases you earn $384.66, a **4.68%** annualized yield on the full deposit (6.5% × 72%), before fees. At a 4% borrow rate, the same deposit without the boost would have earned $236.71 (2.88%).
+{% hint style="info" %}
+**Your boosted yield is not the fixed rate you trade at.** The short covers only the borrowed share of your deposit, after the reserve factor, so your yield is the fixed rate × utilization × (1 − reserve factor). Here that is 5.5% × 90% × 90% = **4.455%**, not 5.5%.
+{% endhint %}
 
-The offset is exact only while utilization stays at 80%. If utilization changes, your Aave interest and the short's floating payments no longer match exactly.
+The offset is exact only while utilization stays at 90%. For what happens when utilization or the borrow rate moves, see [How Boost Yield Math Works](how-boost-yield-math-works.md).
 
 ## Get started
 
@@ -54,7 +62,8 @@ The offset is exact only while utilization stays at 80%. If utilization changes,
 
 ## Manage your position
 
-- **Collateral:** The short needs separate collateral and can be liquidated. Monitor its health and add collateral or reduce exposure when needed; your Aave deposit does not automatically back it. A liquidated short no longer boosts the deposit. When you open or manage a boost, you can deposit collateral up to the **max rate coverage** amount, which keeps the short safe from liquidation as long as the implied rate and the underlying borrow rate stay at or below Aave's maximum borrow rate.
+- **Collateral:** The short has its own collateral, separate from your Aave deposit, and can be liquidated. Watch its health and add collateral when needed; a liquidated short stops boosting your deposit.
+  - **Max rate coverage:** Collateral up to this amount keeps the short safe from liquidation while the implied and borrow rates stay at or below Aave's maximum borrow rate.
 
 <a id="withdrawing-the-underlying-deposit"></a>
 

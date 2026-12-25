@@ -1,6 +1,8 @@
 # Fund & Withdraw
 
-Use [Rates Exchange](https://beta.rates.exchange) to manage the funds used for your rates positions.
+Use [Rates Exchange](https://app.rates.exchange) to manage the funds used for your rates positions.
+
+Your Rates Exchange position is separate from any loan or lending deposit you hold on Aave. Funding your Rates Exchange account does not create or repay an underlying loan, and withdrawing from it does not withdraw your underlying lending deposit.
 
 ## Your accounts
 
@@ -12,21 +14,13 @@ Use [Rates Exchange](https://beta.rates.exchange) to manage the funds used for y
 
 Funds in your wallet, funding account, or another market’s isolated account do not count toward a position’s collateral.
 
-## Before you start
-
-Your Rates Exchange position is separate from any loan or lending deposit you hold on Aave. Funding your Rates Exchange account does not create or repay an underlying loan, and withdrawing from it does not withdraw your underlying lending deposit.
-
-Collateral must match the underlying loan token: **USDC for USDC borrow-rate markets, and USDT for USDT borrow-rate markets**.
-
-Check the transfer network and destination in [Rates Exchange](https://beta.rates.exchange) before sending funds.
-
 ## Fund your account
 
 {% stepper %}
 {% step %}
 ### Connect your wallet
 
-Open [Rates Exchange](https://beta.rates.exchange) and select **Connect Wallet**. Connect the wallet you intend to use to fund your account.
+Open [Rates Exchange](https://app.rates.exchange) and select **Connect Wallet**. Connect the wallet you intend to use to fund your account.
 {% endstep %}
 
 {% step %}
@@ -52,7 +46,7 @@ One-Click Trading is required to trade through the Rates Exchange Trading Termin
 
 The session covers **trading actions only**. It does not authorize deposits or withdrawals, which require separate wallet approval.
 
-**Funding and fees still apply.** You need funds in the relevant isolated account to back your positions, plus a sufficient gas balance. 1CT does not remove collateral requirements or trading fees.
+Funding, fees and collateral requirements apply as normal.
 
 ## Withdraw funds
 
