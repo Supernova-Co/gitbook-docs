@@ -9,6 +9,7 @@ A market is defined by its underlying rate and expiry. Check both when choosing 
 | Protocol | Underlying rate | Network | Expiration schedule |
 | --- | --- | --- | --- |
 | Aave | USDC borrow rate | Ethereum mainnet | Monthly |
+| Aave | USDT borrow rate | Ethereum mainnet | Monthly |
 
 ## Market schedule
 
