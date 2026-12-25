@@ -16,7 +16,7 @@ All three execute without the holder's approval. Rates Exchange runs liquidation
 
 ## When does a short become eligible?
 
-A short becomes eligible when **LTV exceeds the market’s maintenance threshold**. See [Collateral Accounting](position-health.md#initial-and-maintenance-collateral) for the debt, collateral, and LTV calculations, and [Implied Rate & Mark Rate](vamm/README.md#collateral-and-liquidation) for the price inputs.
+A short becomes eligible when **LTV exceeds the market’s maintenance threshold**. See [Collateral Accounting](position-health.md#initial-and-maintenance-collateral) for the debt, collateral, and LTV calculations, and [Implied Rate & Mark Rate](vamm/README.md#mark-rate) for the price inputs.
 
 **Liquidatable does not necessarily mean insolvent.** A short can breach its maintenance threshold while still having enough collateral to cover its marked debt. The purpose of intervention is to address that risk before the backing is exhausted.
 
@@ -106,7 +106,6 @@ A share of protocol fees is set aside as a protocol-level insurance fund. It tak
 ## What you can do
 
 Keep a short healthy by adding collateral or reducing exposure. See [Managing Collateral](../rates-trading/interactive-blocks.md) for health and collateral actions.
-
 
 ## Further reading
 
