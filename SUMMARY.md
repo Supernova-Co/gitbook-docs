@@ -15,7 +15,6 @@
   * [Lend with Yield Boost](fixed-rate-borrowing/fixed-rate-yield-boost/README.md)
     * [How Boost Yield Math Works](fixed-rate-borrowing/fixed-rate-yield-boost/how-boost-yield-math-works.md)
   * [Trade Rates](user-guides/trade-rates.md)
-  * [Provide Vault Liquidity](user-guides/provide-vault-liquidity.md)
 
 * [Trading & Positions](rates-trading/trading-and-positions.md)
   * [Orders & Execution](market-mechanics/order-book.md)
@@ -31,7 +30,6 @@
   * [Collateral Accounting](market-mechanics/position-health.md)
   * [Liquidation & Loss Allocation](market-mechanics/liquidation.md)
   * [Open Interest Caps](market-mechanics/open-interest-caps.md)
-  * [Vault Mechanics](market-mechanics/vault/README.md)
   * [Market Parameters](market-mechanics/key-parameters.md)
 
 * [Security & Risk](security/security-and-risk.md)

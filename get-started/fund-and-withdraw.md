@@ -64,7 +64,7 @@ Removing collateral from an open short must leave the position within its requir
 
 Choose USDC or USDT and an amount within your available funding balance. Confirm the destination and transfer network, then authorize the withdrawal.
 
-The withdrawal described here uses the app’s relay flow and can charge your protocol gas balance. Where direct ClearingHouse withdrawals are enabled, they apply only to your available funding credit, not to open positions or vault shares. Direct transactions require network gas. See [Gas fee](../rates-trading/fee.md#gas-fee).
+The withdrawal described here uses the app’s relay flow and can charge your protocol gas balance. Where direct ClearingHouse withdrawals are enabled, they apply only to your available funding credit, not to open positions. Direct transactions require network gas. See [Gas fee](../rates-trading/fee.md#gas-fee).
 {% endstep %}
 
 {% step %}
