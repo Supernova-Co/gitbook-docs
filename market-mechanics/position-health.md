@@ -75,7 +75,7 @@ Margin usually uses a smoothed price, since spot can jump on a single trade. Onl
 
 ### Floor margin
 
-A minimum margin requirement ensures that positions opened in the final **5 days before maturity cannot be liquidated**. The floor applies to opening and modification checks; it does not raise the liquidation threshold.
+A minimum margin requirement ensures that positions opened or changed near the end of a market (around the final **5 days**) will not be liquidated. This protects against short-term manipulation of the underlying rate.
 
 ## Withdrawals
 

@@ -24,7 +24,7 @@ Payments accrue every epoch for every position, but they are written into a posi
 
 The health shown in the app and the health that liquidation bots monitor both include payments that are not yet settled, so a short can be liquidated even if its stored balance still looks healthy.
 
-If a short's accrued payments exceed its remaining collateral when it is settled, the excess is recorded as a loss against the vault. See [Liquidation & Loss Allocation](../liquidation.md#how-losses-from-underwater-shorts-are-recovered).
+If a short's accrued payments exceed its remaining collateral when it is settled, the excess is recorded as a loss against the vault. See [Liquidation & Loss Allocation](../liquidation.md).
 
 ## Related mechanics
 
