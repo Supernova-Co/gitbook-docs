@@ -48,10 +48,6 @@ Accrual measures the amount earned or owed over time. Settlement accounts for ob
 
 Profit and loss. A complete rates-position result considers fixed payments, floating accrual, closing value, and costs. A hedged strategy also includes the underlying loan or deposit.
 
-## Vault shares
-
-A proportional interest in a vault. Share value reflects the vault's accounting for assets, obligations, income, and losses; it is not a guarantee of deposited principal.
-
 ## Health
 
 A measure of whether a position has sufficient backing under its market's rules. Opening requirements and liquidation conditions are different checks.

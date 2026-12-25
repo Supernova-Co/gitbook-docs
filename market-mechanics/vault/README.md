@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Vault Mechanics
 
 The vault backs vAMM exposure. See [Architecture & Routing](../bootstrap-liquidity.md#order-routing) for its role in execution.

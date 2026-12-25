@@ -19,10 +19,8 @@ Explore how execution, accounting, and market backing work beneath the trading i
 | **[Liquidation & Loss Allocation](liquidation.md)** | How unhealthy shorts and payment shortfalls are handled. |
 | **[Open Interest Caps](open-interest-caps.md)** | How each market limits its total open interest. |
 
-## Vaults & configuration
+## Configuration
 
 | Topic | What you’ll find |
 | --- | --- |
-| **[Vault Mechanics](vault/README.md)** | How vault shares, income, and losses are accounted for. |
-| **[Vault Guardrails](vault/vault-guardrails.md)** | How exposure and capacity constraints protect market backing. |
 | **[Market Parameters](key-parameters.md)** | The configuration categories that govern each market. |

@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Provide Vault Liquidity
 
 Rates Exchange vaults provide liquidity for rates trading through the vAMM. Deposit capital to receive vault shares and participate in the vault’s PnL.
@@ -11,7 +15,6 @@ Rates Exchange vaults provide liquidity for rates trading through the vAMM. Depo
 
 ## Further reading
 
-- [Vault Mechanics](../market-mechanics/vault/README.md)
 - [Vault Guardrails](../market-mechanics/vault/vault-guardrails.md)
 - [Liquidation & Loss Allocation](../market-mechanics/liquidation.md)
 - [Risks & Trust Assumptions](../security/risks-and-trust-assumptions.md)

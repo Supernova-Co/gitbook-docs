@@ -32,11 +32,11 @@
   * [Liquidation & Loss Allocation](market-mechanics/liquidation.md)
   * [Open Interest Caps](market-mechanics/open-interest-caps.md)
   * [Vault Mechanics](market-mechanics/vault/README.md)
-    * [Vault Guardrails](market-mechanics/vault/vault-guardrails.md)
   * [Market Parameters](market-mechanics/key-parameters.md)
 
 * [Security & Risk](security/security-and-risk.md)
   * [Risks & Trust Assumptions](security/risks-and-trust-assumptions.md)
+  * [Vault Guardrails](market-mechanics/vault/vault-guardrails.md)
   * [Audits](security/audits.md)
 
 * [Resources](resources/resources.md)
