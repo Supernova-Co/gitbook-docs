@@ -3,3 +3,7 @@ root: ./
 structure:
   readme: about/about-rates-exchange.md
   summary: SUMMARY.md
+
+redirects:
+  user-guides/provide-vault-liquidity: market-mechanics/vault/vault-guardrails.md
+  protocol-mechanics/vault: market-mechanics/vault/vault-guardrails.md

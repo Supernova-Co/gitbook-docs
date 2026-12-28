@@ -16,7 +16,7 @@ See [Orders & Execution](../market-mechanics/order-book.md).
 
 ## Funds are not available to withdraw
 
-Review open positions and orders that may commit funds. Check whether the balance belongs to your trading account, a rates position, a vault, or an underlying lending deposit. These are different withdrawal contexts.
+Review open positions and orders that may commit funds. Check whether the balance belongs to your trading account, a rates position, or an underlying lending deposit. These are different withdrawal contexts.
 
 See [Managing Collateral](../rates-trading/interactive-blocks.md).
 
