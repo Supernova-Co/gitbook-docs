@@ -74,6 +74,19 @@ Once the transfer completes, confirm the USDC or USDT has arrived at the destina
 {% endstep %}
 {% endstepper %}
 
+## Large withdrawals
+
+As a safeguard against exploits and compromised accounts, unusually large withdrawals are held for a short time before they are sent. Several withdrawals made close together count as one. Most withdrawals are not affected.
+
+If your withdrawal is held:
+
+- **It is sent automatically.** The app shows it as queued, with the expected send time. You do not need to submit it again.
+- **Trading still works.** You can open, manage, and close positions as usual.
+- **Other withdrawals wait.** New withdrawals, and deposits approved by signature, are paused on your account until the queued one completes.
+- **Keep the funds available.** If your available funding balance falls below the queued amount, the withdrawal can fail. The app shows the reason, and the funds stay in your account.
+
+The hold is automatic and follows the same rule for every account. It only delays when the withdrawal is sent.
+
 ## Need help?
 
 Email [team@rates.exchange](mailto:team@rates.exchange) for help with funding or withdrawals.
