@@ -20,6 +20,8 @@ The vault is funded only by the Rates Exchange team and is not open to user depo
 
 An order may not fill at the desired rate or size. Closing a position depends on execution conditions. Funds backing positions or orders should not be treated as freely withdrawable.
 
+Unusually large withdrawals are held for a short time before they are sent, as a safeguard against exploits and compromised accounts. Allow for this delay if you need funds by a specific time. See [Large withdrawals](../get-started/fund-and-withdraw.md#large-withdrawals).
+
 ## Underlying rates and protocol dependencies
 
 Floating settlement depends on the rate information used by each market. The source protocol and the process that supplies its rate are part of the strategy's dependencies. See [Oracle](../market-mechanics/oracle.md).
