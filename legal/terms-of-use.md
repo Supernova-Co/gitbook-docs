@@ -1,6 +1,6 @@
 # Terms of Use
 
-Date Last Revised: 10 August 2026 (“**Date Last Revised**”)
+Date Last Revised: 29 December 2026 (“**Date Last Revised**”)
 
 ​
 
